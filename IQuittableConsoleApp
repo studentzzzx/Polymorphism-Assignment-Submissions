@@ -1,0 +1,57 @@
+using System; // Provides basic system functionality such as Console input/output
+
+// Define a public interface named IQuittable
+// This interface acts as a contract requiring implementing classes to define a Quit() method
+public interface IQuittable
+{
+    // Method signature with no implementation (must be implemented by inheriting classes)
+    void Quit();
+}
+
+// Define a public Employee class that implements the IQuittable interface
+public class Employee : IQuittable
+{
+    // Property to store the employee's unique ID
+    public int Id { get; set; }
+
+    // Property to store the employee's first name
+    public string FirstName { get; set; }
+
+    // Property to store the employee's last name
+    public string LastName { get; set; }
+
+    // Implementation of the Quit() method required by the IQuittable interface
+    public void Quit()
+    {
+        // Output a message indicating the employee has quit using string interpolation (cleaner formatting)
+        Console.WriteLine($"{FirstName} {LastName} has quit the job.");
+    }
+}
+
+// Main program class that contains the entry point of the application
+class Program
+{
+    // Entry point method where the program begins execution
+    static void Main(string[] args)
+    {
+        // Create and initialize an Employee object using object initializer syntax (clean and concise)
+        Employee employee = new Employee
+        {
+            Id = 1,
+            FirstName = "John",
+            LastName = "Doe"
+        };
+
+        // Demonstrate polymorphism:
+        // Declare an object of type IQuittable and assign it an Employee instance
+        // This works because Employee implements the IQuittable interface
+        IQuittable quittableEmployee = employee;
+
+        // Call the Quit() method using the interface reference
+        // This demonstrates runtime polymorphism
+        quittableEmployee.Quit();
+
+        // Pause the console so the output remains visible until the user presses Enter
+        Console.ReadLine();
+    }
+}
